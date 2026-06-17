@@ -29,6 +29,7 @@ export function Gallery() {
         <nav className="flex gap-5 text-sm text-ink/70">
           <Link to="/gallery">画廊</Link>
           <Link to="/studio">工作台</Link>
+          <Link to="/review">审核中心</Link>
         </nav>
       </header>
       <section className="mx-auto max-w-7xl px-6 pb-16">

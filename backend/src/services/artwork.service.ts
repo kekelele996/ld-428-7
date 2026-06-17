@@ -3,14 +3,15 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
 import { Artwork, ArtworkDocument } from '../models/artwork.schema';
-import { ArtworkStatus } from '../types/enums';
+import { ArtworkStatus, ReviewStatus } from '../types/enums';
 
 @Injectable()
 export class ArtworkService {
   constructor(@InjectModel(Artwork.name) private readonly artworkModel: Model<ArtworkDocument>) {}
 
-  async list() {
-    return this.artworkModel.find().sort({ updatedAt: -1 }).lean();
+  async list(includeUnpublished = false) {
+    const filter = includeUnpublished ? {} : { isPublic: true, reviewStatus: ReviewStatus.Approved };
+    return this.artworkModel.find(filter).sort({ updatedAt: -1 }).lean();
   }
 
   async find(id: string) {
@@ -23,6 +24,10 @@ export class ArtworkService {
 
   async publish(id: string) {
     return this.artworkModel.findByIdAndUpdate(id, { status: ArtworkStatus.Published }, { new: true });
+  }
+
+  async updateReviewStatus(id: string, reviewStatus: ReviewStatus, isPublic: boolean) {
+    return this.artworkModel.findByIdAndUpdate(id, { reviewStatus, isPublic }, { new: true });
   }
 
   async incrementMetric(id: string, field: 'likes' | 'bookmarks' | 'views', amount = 1) {

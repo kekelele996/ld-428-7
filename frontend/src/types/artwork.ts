@@ -1,4 +1,4 @@
-import { ArtworkStatus, Medium } from './enums';
+import { ArtworkStatus, Medium, ReviewStatus } from './enums';
 
 export interface Artwork {
   id: string;
@@ -14,6 +14,8 @@ export interface Artwork {
   artistId: string;
   exhibitionIds: string[];
   status: ArtworkStatus;
+  reviewStatus: ReviewStatus;
+  isPublic: boolean;
   price?: number;
   views: number;
   likes: number;

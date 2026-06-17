@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-import { ExhibitionStatus } from '../types/enums';
+import { ExhibitionStatus, ReviewStatus } from '../types/enums';
 
 export type ExhibitionDocument = HydratedDocument<Exhibition>;
 
@@ -33,6 +33,12 @@ export class Exhibition {
 
   @Prop({ enum: ExhibitionStatus, default: ExhibitionStatus.Planning, index: true })
   status!: ExhibitionStatus;
+
+  @Prop({ enum: ReviewStatus, default: ReviewStatus.Pending, index: true })
+  reviewStatus!: ReviewStatus;
+
+  @Prop({ default: false, index: true })
+  isPublic!: boolean;
 
   @Prop({ default: 0 })
   visitors!: number;

@@ -6,6 +6,7 @@ import { ArtistController } from './controllers/artist.controller';
 import { ArtworkController } from './controllers/artwork.controller';
 import { ExhibitionController } from './controllers/exhibition.controller';
 import { InteractionController } from './controllers/interaction.controller';
+import { ReviewController } from './controllers/review.controller';
 import { Artist, ArtistSchema } from './models/artist.schema';
 import { Artwork, ArtworkSchema } from './models/artwork.schema';
 import { AuditLog, AuditLogSchema } from './models/auditLog.schema';
@@ -35,7 +36,7 @@ import { RequestLoggerMiddleware } from './middlewares/requestLogger.middleware'
       { name: AuditLog.name, schema: AuditLogSchema },
     ]),
   ],
-  controllers: [ArtworkController, ExhibitionController, ArtistController, InteractionController],
+  controllers: [ArtworkController, ExhibitionController, ArtistController, InteractionController, ReviewController],
   providers: [ArtworkService, ExhibitionService, ArtistService, InteractionService, ReviewService],
 })
 export class AppModule implements NestModule {

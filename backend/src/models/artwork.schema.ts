@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-import { ArtworkStatus, Medium } from '../types/enums';
+import { ArtworkStatus, Medium, ReviewStatus } from '../types/enums';
 
 export type ArtworkDocument = HydratedDocument<Artwork>;
 
@@ -42,6 +42,12 @@ export class Artwork {
 
   @Prop({ enum: ArtworkStatus, default: ArtworkStatus.Draft, index: true })
   status!: ArtworkStatus;
+
+  @Prop({ enum: ReviewStatus, default: ReviewStatus.Pending, index: true })
+  reviewStatus!: ReviewStatus;
+
+  @Prop({ default: false, index: true })
+  isPublic!: boolean;
 
   @Prop()
   price?: number;

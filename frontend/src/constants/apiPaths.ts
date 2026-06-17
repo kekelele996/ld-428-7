@@ -3,4 +3,5 @@ export const apiPaths = {
   exhibitions: '/api/exhibitions',
   artists: '/api/artists',
   interactions: '/api/interactions',
+  review: '/api/review',
 };

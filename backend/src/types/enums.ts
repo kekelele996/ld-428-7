@@ -5,6 +5,13 @@ export enum ArtworkStatus {
   Archived = 'Archived',
 }
 
+export enum ReviewStatus {
+  Pending = 'Pending',
+  Approved = 'Approved',
+  Rejected = 'Rejected',
+  NeedsReview = 'NeedsReview',
+}
+
 export enum Medium {
   OilPainting = 'OilPainting',
   Watercolor = 'Watercolor',

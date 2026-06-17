@@ -3,14 +3,15 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
 import { Exhibition, ExhibitionDocument } from '../models/exhibition.schema';
-import { ExhibitionStatus } from '../types/enums';
+import { ExhibitionStatus, ReviewStatus } from '../types/enums';
 
 @Injectable()
 export class ExhibitionService {
   constructor(@InjectModel(Exhibition.name) private readonly exhibitionModel: Model<ExhibitionDocument>) {}
 
-  async list() {
-    return this.exhibitionModel.find().sort({ startDate: -1 }).lean();
+  async list(includeUnpublished = false) {
+    const filter = includeUnpublished ? {} : { isPublic: true, reviewStatus: ReviewStatus.Approved };
+    return this.exhibitionModel.find(filter).sort({ startDate: -1 }).lean();
   }
 
   async find(id: string) {
@@ -27,5 +28,9 @@ export class ExhibitionService {
 
   async publish(id: string) {
     return this.exhibitionModel.findByIdAndUpdate(id, { status: ExhibitionStatus.Active }, { new: true });
+  }
+
+  async updateReviewStatus(id: string, reviewStatus: ReviewStatus, isPublic: boolean) {
+    return this.exhibitionModel.findByIdAndUpdate(id, { reviewStatus, isPublic }, { new: true });
   }
 }

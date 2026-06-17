@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-import { ReviewResult } from '../types/enums';
+import { ReviewResult, ReviewStatus } from '../types/enums';
 
 export type ReviewLogDocument = HydratedDocument<ReviewLog>;
 
@@ -16,8 +16,17 @@ export class ReviewLog {
   @Prop({ required: true })
   reviewerId!: string;
 
+  @Prop()
+  reviewerName?: string;
+
   @Prop({ enum: ReviewResult, required: true })
   result!: ReviewResult;
+
+  @Prop({ enum: ReviewStatus, required: true })
+  previousStatus!: ReviewStatus;
+
+  @Prop({ enum: ReviewStatus, required: true })
+  newStatus!: ReviewStatus;
 
   @Prop({ default: '' })
   comment!: string;

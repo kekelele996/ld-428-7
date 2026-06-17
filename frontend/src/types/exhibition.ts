@@ -1,4 +1,4 @@
-import { ExhibitionStatus, ExhibitionType } from './enums';
+import { ExhibitionStatus, ExhibitionType, ReviewStatus } from './enums';
 
 export interface Exhibition {
   id: string;
@@ -11,5 +11,7 @@ export interface Exhibition {
   coverUrl: string;
   artworkIds: string[];
   status: ExhibitionStatus;
+  reviewStatus: ReviewStatus;
+  isPublic: boolean;
   visitors: number;
 }
